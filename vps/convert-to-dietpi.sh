@@ -134,7 +134,7 @@ harvest_wifi() {
         ssid=$(sed -n 's/^ssid=//p' "$f" | head -1)
         key=$(sed -n 's/^psk=//p' "$f" | head -1)
         [ -n "$ssid" ] && [ -n "$key" ] || continue
-        if printf '%s\n' "$seen" | grep -qxF "$ssid"; then continue; fi
+        if grep -qxF "$ssid" <<< "$seen"; then continue; fi
         seen=$seen$'\n'$ssid
         wifi_slot "$n" "$ssid" "$key"
         n=$((n + 1))
